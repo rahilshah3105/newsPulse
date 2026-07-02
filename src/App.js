@@ -16,6 +16,7 @@ import {
   Switch,
   Route
 } from "react-router-dom";
+import NotFound from './components/NotFound';
 
 export default class App extends Component {
   pageSize = 12;
@@ -80,6 +81,9 @@ export default class App extends Component {
                 </Route>
                 <Route exact path="/api-test">
                   <ApiTest />
+                </Route>
+                <Route path="*">
+                  <NotFound />
                 </Route>
           </Switch>
           <div style={{ width: '100%', padding: '0 0 16px 0', marginTop: 'auto' }}>
