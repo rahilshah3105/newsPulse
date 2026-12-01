@@ -3,6 +3,7 @@ import { Link, useHistory, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useBookmarks } from '../context/BookmarkContext';
 import logo from '../logo.svg';
+import { MintSelect } from '../mint-ui';
 import './Navbar.css';
 
 const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
@@ -12,13 +13,7 @@ const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
     const location = useLocation();
     const [searchQuery, setSearchQuery] = React.useState('');
     const [isScrolled, setIsScrolled] = React.useState(false);
-    const [isCategoryOpen, setIsCategoryOpen] = React.useState(false);
-    const [highlightedCategoryKey, setHighlightedCategoryKey] = React.useState('home');
-    const [isCountryOpen, setIsCountryOpen] = React.useState(false);
-    const [highlightedCountryCode, setHighlightedCountryCode] = React.useState(selectedCountry);
     const searchInputRef = React.useRef(null);
-    const categoryDropdownRef = React.useRef(null);
-    const countryDropdownRef = React.useRef(null);
 
     const countries = [
         { code: 'in', name: 'India', flag: 'IN', tone: 'tone-in' },
@@ -54,18 +49,6 @@ const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
 
     const selectedCountryInfo = countries.find((country) => country.code === selectedCountry) || countries[0];
 
-    const moveHighlight = (direction) => {
-        const currentIndex = countries.findIndex((country) => country.code === highlightedCountryCode);
-        const fallbackIndex = countries.findIndex((country) => country.code === selectedCountry);
-        const baseIndex = currentIndex >= 0 ? currentIndex : fallbackIndex >= 0 ? fallbackIndex : 0;
-
-        let nextIndex = baseIndex + direction;
-        if (nextIndex < 0) nextIndex = countries.length - 1;
-        if (nextIndex >= countries.length) nextIndex = 0;
-
-        setHighlightedCountryCode(countries[nextIndex].code);
-    };
-
     const handleSearch = (e) => {
         e.preventDefault();
         if (searchQuery.trim()) {
@@ -75,8 +58,6 @@ const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
 
     const handleCountryChangeLocal = (countryCode) => {
         onCountryChange(countryCode);
-        setHighlightedCountryCode(countryCode);
-        setIsCountryOpen(false);
 
         if (location.pathname === '/search') {
             const params = new URLSearchParams(location.search);
@@ -88,22 +69,8 @@ const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
     const handleCategoryChange = (selectedKey) => {
         const selected = categories.find((category) => category.key === selectedKey);
         if (selected) {
-            setHighlightedCategoryKey(selected.key);
-            setIsCategoryOpen(false);
             history.push(selected.path);
         }
-    };
-
-    const moveCategoryHighlight = (direction) => {
-        const currentIndex = categories.findIndex((category) => category.key === highlightedCategoryKey);
-        const fallbackIndex = categories.findIndex((category) => category.key === selectedCategory);
-        const baseIndex = currentIndex >= 0 ? currentIndex : fallbackIndex >= 0 ? fallbackIndex : 0;
-
-        let nextIndex = baseIndex + direction;
-        if (nextIndex < 0) nextIndex = categories.length - 1;
-        if (nextIndex >= categories.length) nextIndex = 0;
-
-        setHighlightedCategoryKey(categories[nextIndex].key);
     };
 
     const handleKeyPress = (e) => {
@@ -129,87 +96,6 @@ const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    React.useEffect(() => {
-        const handleOutsideClick = (event) => {
-            if (categoryDropdownRef.current && !categoryDropdownRef.current.contains(event.target)) {
-                setIsCategoryOpen(false);
-            }
-
-            if (countryDropdownRef.current && !countryDropdownRef.current.contains(event.target)) {
-                setIsCountryOpen(false);
-            }
-        };
-
-        document.addEventListener('mousedown', handleOutsideClick);
-        return () => document.removeEventListener('mousedown', handleOutsideClick);
-    }, []);
-
-    React.useEffect(() => {
-        setHighlightedCountryCode(selectedCountry);
-    }, [selectedCountry]);
-
-    React.useEffect(() => {
-        if (isCountryOpen) {
-            setHighlightedCountryCode(selectedCountry);
-        }
-    }, [isCountryOpen, selectedCountry]);
-
-    React.useEffect(() => {
-        setHighlightedCategoryKey(selectedCategory);
-    }, [selectedCategory]);
-
-    React.useEffect(() => {
-        if (isCategoryOpen) {
-            setHighlightedCategoryKey(selectedCategory);
-        }
-    }, [isCategoryOpen, selectedCategory]);
-
-    const handleCountryKeyDown = (e) => {
-        if (!isCountryOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            setIsCountryOpen(true);
-            return;
-        }
-
-        if (!isCountryOpen) return;
-
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            moveHighlight(1);
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            moveHighlight(-1);
-        } else if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleCountryChangeLocal(highlightedCountryCode);
-        } else if (e.key === 'Escape' || e.key === 'Tab') {
-            setIsCountryOpen(false);
-        }
-    };
-
-    const handleCategoryKeyDown = (e) => {
-        if (!isCategoryOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            setIsCategoryOpen(true);
-            return;
-        }
-
-        if (!isCategoryOpen) return;
-
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            moveCategoryHighlight(1);
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            moveCategoryHighlight(-1);
-        } else if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleCategoryChange(highlightedCategoryKey);
-        } else if (e.key === 'Escape' || e.key === 'Tab') {
-            setIsCategoryOpen(false);
-        }
-    };
-
     return (
         <nav className={`navbar navbar-expand-lg navbar-modern ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container-fluid">
@@ -224,94 +110,54 @@ const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
 
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     <div className="navbar-controls">
-                        <div className="category-dropdown" ref={categoryDropdownRef}>
-                            <button
-                                type="button"
-                                className="category-selector"
-                                onClick={() => setIsCategoryOpen((prev) => !prev)}
-                                onKeyDown={handleCategoryKeyDown}
-                                aria-expanded={isCategoryOpen}
-                                aria-haspopup="listbox"
-                                aria-controls="category-options-listbox"
-                            >
-                                <span className="category-selector-content">
-                                    <span className={`category-chip ${selectedCategoryInfo.tone}`}>
-                                        <i className={`fas ${selectedCategoryInfo.icon}`}></i>
-                                    </span>
-                                    <span className="category-selector-label">{selectedCategoryInfo.label}</span>
-                                </span>
-                                <i className={`fas fa-chevron-${isCategoryOpen ? 'up' : 'down'} category-selector-arrow`}></i>
-                            </button>
-
-                            {isCategoryOpen && (
-                                <div
-                                    id="category-options-listbox"
-                                    className="category-options"
-                                    role="listbox"
-                                    aria-label="Category options"
-                                >
-                                    {categories.map((category) => (
-                                        <button
-                                            key={category.key}
-                                            type="button"
-                                            className={`category-option ${category.key === selectedCategory ? 'active' : ''} ${category.key === highlightedCategoryKey ? 'highlighted' : ''}`}
-                                            onClick={() => handleCategoryChange(category.key)}
-                                            onMouseEnter={() => setHighlightedCategoryKey(category.key)}
-                                            role="option"
-                                            aria-selected={category.key === selectedCategory}
-                                        >
-                                            <span className={`category-chip ${category.tone}`}>
-                                                <i className={`fas ${category.icon}`}></i>
-                                            </span>
-                                            <span className="category-option-name">{category.label}</span>
-                                            {category.key === selectedCategory && <i className="fas fa-check category-option-check"></i>}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
+                        <div className="category-dropdown">
+                            <MintSelect
+                                name="category"
+                                fullWidth
+                                className="navbar-category-select"
+                                value={selectedCategory}
+                                options={categories.map((category) => ({
+                                    value: category.key,
+                                    label: category.label,
+                                    icon: category.icon,
+                                    tone: category.tone,
+                                }))}
+                                onChange={(e) => handleCategoryChange(e.target.value)}
+                                renderOption={(option) => (
+                                    <>
+                                        <span className={`category-chip ${option.tone}`}>
+                                            <i className={`fas ${option.icon}`}></i>
+                                        </span>
+                                        <span className="mint-select-control__text">{option.label}</span>
+                                    </>
+                                )}
+                                ariaLabel={`Category: ${selectedCategoryInfo.label}`}
+                            />
                         </div>
 
-                        <div className="country-dropdown" ref={countryDropdownRef}>
-                            <button
-                                type="button"
-                                className="country-selector"
-                                onClick={() => setIsCountryOpen((prev) => !prev)}
-                                onKeyDown={handleCountryKeyDown}
-                                aria-expanded={isCountryOpen}
-                                aria-haspopup="listbox"
-                                aria-controls="country-options-listbox"
-                            >
-                                <span className="country-selector-content">
-                                    <span className={`country-chip ${selectedCountryInfo.tone}`}>{selectedCountryInfo.flag}</span>
-                                    <span className="country-selector-label">{selectedCountryInfo.name}</span>
-                                </span>
-                                <i className={`fas fa-chevron-${isCountryOpen ? 'up' : 'down'} country-selector-arrow`}></i>
-                            </button>
-
-                            {isCountryOpen && (
-                                <div
-                                    id="country-options-listbox"
-                                    className="country-options"
-                                    role="listbox"
-                                    aria-label="Country options"
-                                >
-                                    {countries.map((country) => (
-                                        <button
-                                            key={country.code}
-                                            type="button"
-                                            className={`country-option ${country.code === selectedCountry ? 'active' : ''} ${country.code === highlightedCountryCode ? 'highlighted' : ''}`}
-                                            onClick={() => handleCountryChangeLocal(country.code)}
-                                            onMouseEnter={() => setHighlightedCountryCode(country.code)}
-                                            role="option"
-                                            aria-selected={country.code === selectedCountry}
-                                        >
-                                            <span className={`country-chip ${country.tone}`}>{country.flag}</span>
-                                            <span className="country-option-name">{country.name}</span>
-                                            {country.code === selectedCountry && <i className="fas fa-check country-option-check"></i>}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
+                        <div className="country-dropdown">
+                            <MintSelect
+                                name="country"
+                                fullWidth
+                                searchable
+                                className="navbar-country-select"
+                                value={selectedCountry}
+                                options={countries.map((country) => ({
+                                    value: country.code,
+                                    label: country.name,
+                                    icon: country.flag,
+                                    tone: country.tone,
+                                }))}
+                                onChange={(e) => handleCountryChangeLocal(e.target.value)}
+                                renderOption={(option) => (
+                                    <>
+                                        <span className={`country-chip ${option.tone}`}>{option.icon}</span>
+                                        <span className="mint-select-control__text">{option.label}</span>
+                                    </>
+                                )}
+                                ariaLabel={`Country: ${selectedCountryInfo.name}`}
+                                maxMenuHeight={260}
+                            />
                         </div>
 
                         <form className="search-form" onSubmit={handleSearch}>

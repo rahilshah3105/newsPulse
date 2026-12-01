@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useBookmarks } from '../context/BookmarkContext';
 import { useModal } from '../context/ModalContext';
 import NewsItem from './NewsItem';
+import { MintSelect } from '../mint-ui';
 
 const Bookmarks = () => {
     const { bookmarks, clearAllBookmarks } = useBookmarks();
@@ -107,16 +108,20 @@ const Bookmarks = () => {
                     </div>
                 </div>
                 <div className="col-md-3">
-                    <select
-                        className="form-select"
+                    <MintSelect
+                        name="sortBy"
+                        className="bookmarks-sort-select"
+                        fullWidth
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value)}
-                    >
-                        <option value="newest">Newest First</option>
-                        <option value="oldest">Oldest First</option>
-                        <option value="title">By Title</option>
-                        <option value="source">By Source</option>
-                    </select>
+                        options={[
+                            { value: 'newest', label: 'Newest First' },
+                            { value: 'oldest', label: 'Oldest First' },
+                            { value: 'title', label: 'By Title' },
+                            { value: 'source', label: 'By Source' },
+                        ]}
+                        ariaLabel="Sort bookmarks"
+                    />
                 </div>
                 <div className="col-md-3">
                     <div className="text-muted">

@@ -492,3 +492,9 @@ html {
   --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.4);
   --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.5);
 }
+
+/* Bookmarks sort control: match the neighbouring Bootstrap form controls */
+.mint-select-control.bookmarks-sort-select {
+  --mint-control-radius: 6px;
+  --mint-control-font: inherit;
+}

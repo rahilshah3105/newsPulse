@@ -1,57 +1,26 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { getAllApps } from '../mint-ui/all-apps';
 import './DeveloperApps.css';
 
-const APPS = [
-  {
-    title: 'Code Formatter',
-    description: 'Format your code snippets with a simple interface supporting multiple languages and themes.',
-    url: 'https://devmint-tools.vercel.app/',
-    tag: 'Developer',
-    icon: 'fa-code',
-    color: '#9b59b6'
-  },
-  {
-    title: 'Instagram Analyzer',
-    description: 'Analyze your Instagram connections, unfollowers, requests, and profile interactions.',
-    url: 'https://instautility.netlify.app/',
-    tag: 'Social',
-    icon: 'fa-instagram',
-    color: '#e91e63'
-  },
-  {
-    title: 'Password Manager',
-    description: 'Generate secure passwords and manage them in a local vault with simple import/export support.',
-    url: 'https://passgen-tools.vercel.app/',
-    tag: 'Security',
-    icon: 'fa-key',
-    color: '#2ecc71'
-  },
-  {
-    title: 'Word Utils',
-    description: 'A handy suite of text and word utilities for quick formatting, cleanup, and content edits.',
-    url: 'https://textmint.netlify.app/',
-    tag: 'Text Helper',
-    icon: 'fa-font',
-    color: '#3498db'
-  },
-  {
-    title: 'Task Manager',
-    description: 'Plan your day with a clean task board for creating, tracking, and completing daily to-dos.',
-    url: 'https://taskmint-tools.vercel.app/',
-    tag: 'Productivity',
-    icon: 'fa-clipboard-list',
-    color: '#6366f1'
-  },
-  {
-    title: 'Chrome Extension',
-    description: 'Access all your favorite developer, social, and security utilities instantly from your browser toolbar.',
-    url: 'https://github.com/rahilshah3105',
-    tag: 'Extension',
-    icon: 'fa-chrome',
-    color: '#e67e22'
-  },
-];
+const ICONS = {
+  code: 'fa-code',
+  password: 'fa-key',
+  tasks: 'fa-clipboard-list',
+  text: 'fa-font',
+  instagram: 'fa-instagram',
+  news: 'fa-newspaper',
+  image: 'fa-image',
+  portfolio: 'fa-user-tie',
+  chintamani: 'fa-users',
+  salary: 'fa-wallet',
+  shree: 'fa-home',
+};
+
+const APPS = getAllApps().map((app) => ({
+  ...app,
+  icon: ICONS[app.iconKey] || 'fa-external-link-alt',
+}));
 
 export default function DeveloperApps() {
   const { isDarkMode } = useTheme();
@@ -60,8 +29,8 @@ export default function DeveloperApps() {
     <div className={`apps-page ${isDarkMode ? 'dark' : 'light'}`}>
       <div className="container py-5">
         <header className="apps-header text-center mb-5">
-          <h2 className="display-4 font-weight-bold">Recommended Apps</h2>
-          <p className="lead text-muted">A curated list of external tools and platforms that pair nicely with your productivity stack.</p>
+          <h2 className="display-4 font-weight-bold">All Projects</h2>
+          <p className="lead text-muted">Every active project in the workspace. Local links open the running dev servers; deployed links open the live sites.</p>
         </header>
 
         <div className="row g-4" style={{ paddingBottom: '40px' }}>

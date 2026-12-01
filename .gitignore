@@ -23,3 +23,11 @@ gpg-gen.txt
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Developer/local files
+*.md
+*.env
+.env*
+*.yml
+*.yaml
+*.log
