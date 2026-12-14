@@ -13,7 +13,8 @@ import DeveloperApps from './components/DeveloperApps';
 import { ThemeProvider } from './context/ThemeContext';
 import { BookmarkProvider } from './context/BookmarkContext';
 import { ModalProvider } from './context/ModalContext';
-import { MintFooter, SponsorCard, DonateCard, ToolGuide, CookieConsent } from './mint-ui';
+import { MintFooter, SponsorCard, ToolGuide, CookieConsent } from './mint-ui';
+// import { DonateCard } from './mint-ui'; // Donate section temporarily disabled
 import {
   BrowserRouter as Router,
   Switch,
@@ -145,13 +146,13 @@ export default class App extends Component {
           </div>
 
           <section className="mint-container" style={{ paddingBottom: 26 }}>
-            <div className="mint-grid mint-grid-2">
+            <div className="mint-grid">
               <SponsorCard
                 title="Reach an informed audience"
                 description="NewsPulse readers are actively catching up on technology, business and world news. A relevant newsletter or research sponsor fits naturally here."
                 cta="Ask about placement"
               />
-              <DonateCard />
+              {/* <DonateCard /> — donate section temporarily disabled */}
             </div>
           </section>
 

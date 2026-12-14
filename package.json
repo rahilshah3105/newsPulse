@@ -15,7 +15,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "node ../mint-ui/scripts/smoke.mjs",
+    "test": "node ../mintkit/packages/mint-ui/scripts/smoke.mjs",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
