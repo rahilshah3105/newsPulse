@@ -187,6 +187,16 @@ const Navbar = ({ selectedCountry = 'in', onCountryChange = () => { } }) => {
                         </form>
 
                         <div className="navbar-actions">
+                            <a
+                                className="bookmark-badge"
+                                href="https://mintkit.onrender.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ marginRight: '12px', fontSize: '0.82rem', fontWeight: 600, width: 'auto', padding: '0 10px' }}
+                                title="Visit ToolTrove Hub"
+                            >
+                                ToolTrove ↗
+                            </a>
                             <Link className="bookmark-badge" to="/apps" style={{ marginRight: '16px' }} title="Developer Apps">
                                 <i className="fas fa-cubes"></i>
                             </Link>
