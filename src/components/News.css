@@ -89,7 +89,7 @@
 }
 
 .dark-mode .news-card {
-  background: rgba(30, 30, 30, 0.95);
+  background: rgba(17, 24, 41, 0.95);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
@@ -298,7 +298,7 @@
 }
 
 .dark-mode .news-card-bookmark {
-  background: rgba(30, 30, 30, 0.9);
+  background: rgba(17, 24, 41, 0.9);
 }
 
 .news-card-bookmark:hover {

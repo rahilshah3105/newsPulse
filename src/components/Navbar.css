@@ -22,7 +22,7 @@
 }
 
 .dark-mode .navbar-modern.scrolled {
-  background: rgba(30, 30, 30, 0.95) !important;
+  background: rgba(12, 18, 32, 0.95) !important;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
@@ -157,7 +157,7 @@
 }
 
 .dark-mode .search-form {
-  background: rgba(30, 30, 30, 0.9);
+  background: rgba(17, 24, 41, 0.9);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
