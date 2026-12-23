@@ -97,9 +97,11 @@ export default class App extends Component {
         <Router>
             <div className="App mint-app" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
           <Navbar selectedCountry={selectedCountry} onCountryChange={this.handleCountryChange} />
+          {/* Top AdBanner temporarily disabled
           <div style={{ width: '100%', padding: '16px 0 0 0' }}>
             <AdBanner position="top" />
           </div>
+          */}
           <Switch>
                 <Route exact path="/">
                   <News key="home-all" pageSize={this.pageSize} country={selectedCountry} category="general" aggregateAllCategories={true} />
@@ -141,6 +143,7 @@ export default class App extends Component {
                   <NotFound />
                 </Route>
           </Switch>
+          {/* Bottom AdBanner & SponsorCard temporarily disabled
           <div style={{ width: '100%', padding: '0 0 16px 0', marginTop: 'auto' }}>
             <AdBanner position="bottom" />
           </div>
@@ -152,9 +155,10 @@ export default class App extends Component {
                 description="NewsPulse readers are actively catching up on technology, business and world news. A relevant newsletter or research sponsor fits naturally here."
                 cta="Ask about placement"
               />
-              {/* <DonateCard /> — donate section temporarily disabled */}
+              <DonateCard />
             </div>
           </section>
+          */}
 
           <ToolGuide
             id="guide"
